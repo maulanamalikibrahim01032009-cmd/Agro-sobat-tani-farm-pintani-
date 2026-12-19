@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agro Sobat Tani Farm Pintani</title>
+  <style>
+    :root {
+      --bg-cream: #f6f8f2;
+      --card-bg: #ffffff;
+      --green-dark: #1b4332;
+      --green-main: #2d6a4f;
+      --green-light: #d8f3dc;
+      --accent-yellow: #f4c430;
+      --text-main: #1f2933;
+      --text-muted: #52606d;
+      --border: #d9e2ec;
+      --shadow: 0 6px 18px rgba(27, 67, 50, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    .credit-bar {
+      background: #102a1e;
+      color: #fef9c3;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-bottom: 2px solid var(--accent-yellow);
+      letter-spacing: 0.2px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-main));
+      color: #ffffff;
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-sub {
+      font-size: 0.9rem;
+      color: var(--green-light);
+      margin-top: 4px;
+    }
+
+    .search-wrap {
+      margin-top: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.95rem;
+      outline: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      gap: 6px;
+      padding: 8px 12px;
+    }
+
+    .nav-btn {
+      flex: 1 0 auto;
+      background: var(--bg-cream);
+      color: var(--green-dark);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn.active {
+      background: var(--green-main);
+      color: #ffffff;
+      border-color: var(--green-main);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .farmer-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .farmer-stage {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      transition: transform 0.3s ease;
+    }
+
+    .farmer-stage.relax {
+      animation: floatGentle 2.6s ease-in-out infinite;
+    }
+
+    .farmer-stage.water {
+      animation: tiltWater 1.2s ease-in-out infinite;
+    }
+
+    .farmer-stage.enthusiastic {
+      animation: jumpJoy 0.85s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes tiltWater {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-10deg) scale(1.05); }
+    }
+
+    @keyframes jumpJoy {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-9px) scale(1.08); }
+    }
+
+    .mode-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .mode-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--green-main);
+      background: #ffffff;
+      color: var(--green-main);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--green-main);
+      color: #ffffff;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-item {
+      background: var(--green-light);
+      color: var(--green-dark);
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--green-dark);
+      color: #ffffff;
+      border-color: var(--green-dark);
+    }
+
+    .plant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .plant-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .plant-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .plant-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .primary-btn {
+      background: var(--green-main);
+      color: #ffffff;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .primary-btn:hover {
+      background: var(--green-dark);
+    }
+
+    .calc-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--green-dark);
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+
+    .result-box {
+      background: var(--green-light);
+      border: 1px solid #95d5b2;
+      border-radius: 12px;
+      padding: 14px;
+      color: var(--green-dark);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .close-btn {
+      background: #f0f4f8;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .step-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+
+    .step-counter {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--green-main);
+      margin-bottom: 6px;
+    }
+
+    .step-nav {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .step-nav button {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--green-main);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-prev {
+      background: #ffffff;
+      color: var(--green-main);
+    }
+
+    .btn-next {
+      background: var(--green-main);
+      color: #ffffff;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      margin-top: 28px;
+      padding: 0 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="credit-bar">Dikembangkan oleh Maulana Malik Ibrahim</div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand-title">🌱 Agro Sobat Tani Farm Pintani</div>
+      <div class="brand-sub">Panduan Tanam, Panen, Sambung Pucuk/Okulasi & Kalkulator Pupuk Pertanian</div>
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="globalSearch"
+          class="search-input"
+          placeholder="Cari sayuran atau buah (misal: Tomat, Cabai, Mangga, Alpukat)..."
+        />
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <button type="button" class="nav-btn active" data-page="home">🏡 Beranda</button>
+      <button type="button" class="nav-btn" data-page="veggies">🥬 Sayuran (24)</button>
+      <button type="button" class="nav-btn" data-page="fruits">🍎 Buah (22)</button>
+      <button type="button" class="nav-btn" data-page="calc">🧮 Kalkulator Pupuk</button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="page-home" class="page active">
+      <div class="card farmer-box">
+        <div id="farmerAvatar" class="farmer-stage relax">🧑‍🌾</div>
+        <div id="farmerMessage" style="font-weight: 700; color: var(--green-dark);">
+          Santai dulu, Sobat Tani! Cek kondisi lahan sebelum mulai menanam.
+        </div>
+        <div class="mode-btns">
+          <button type="button" class="mode-btn active" data-mode="relax">😌 Santai</button>
+          <button type="button" class="mode-btn" data-mode="water">🚿 Menyiram</button>
+          <button type="button" class="mode-btn" data-mode="enthusiastic">🎉 Semangat</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-num">24</div>
+          <div class="stat-label">Jenis Sayuran</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">22</div>
+          <div class="stat-label">Jenis Buah-buahan</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">46</div>
+          <div class="stat-label">Panduan & Pupuk</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size: 1.1rem; color: var(--green-dark); margin-bottom: 8px;">Cara Menggunakan Aplikasi</h2>
+        <p style="font-size: 0.92rem; color: var(--text-muted);">
+          Pilih menu <strong>Sayuran</strong> untuk melihat panduan semai, tanam, dan panen langkah demi langkah.
+          Pilih menu <strong>Buah</strong> untuk panduan biji/bibit dan perbanyakan vegetatif (sambung pucuk/okulasi).
+          Gunakan <strong>Kalkulator Pupuk</strong> untuk memperkirakan kebutuhan pupuk dasar dan susulan sesuai luas lahan.
+        </p>
+      </div>
+    </section>
+
+    <section id="page-veggies" class="page">
+      <div class="card">
+        <h2 style="font-size: 1.15rem; color: var(--green-dark); margin-bottom: 10px;">Daftar 24 Sayuran</h2>
+        <div id="veggieGrid" class="plant-grid"></div>
+      </div>
+    </section>
+
+    <section id="page-fruits" class="page">
+      <div class="card">
+        <h2 style="font-size: 1.15rem; color: var(--green-dark); margin-bottom: 10px;">Daftar 22 Buah-buahan</h2>
+        <div class="filter-row">
+          <button type="button" class="chip-btn active" data-fruit-filter="all">Semua (22)</button>
+          <button type="button" class="chip-btn" data-fruit-filter="biji">Biji / Bibit</button>
+          <button type="button" class="chip-btn" data-fruit-filter="sambung">Sambung / Okulasi</button>
+        </div>
+        <div id="fruitGrid" class="plant-grid"></div>
+      </div>
+    </section>
+
+    <section id="page-calc" class="page">
+      <div class="card">
+        <h2 style="font-size: 1.15rem; color: var(--green-dark); margin-bottom: 12px;">Kalkulator Kebutuhan Pupuk</h2>
+        <div class="calc-form">
+          <div>
+            <label for="calcPlant">Pilih Tanaman</label>
+            <select id="calcPlant"></select>
+          </div>
+          <div>
+            <label for="calcArea">Luas Lahan (m²)</label>
+            <input type="number" id="calcArea" min="1" max="100000" value="100" />
+          </div>
+        </div>
+        <button type="button" id="btnCalc" class="primary-btn">Hitung Kebutuhan Pupuk</button>
+        <div id="calcResult" class="result-box" style="margin-top: 14px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="guideModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle" style="font-size: 1.15rem; color: var(--green-dark);"></h3>
+        <button type="button" id="closeModal" class="close-btn" aria-label="Tutup">✕</button>
+      </div>
+      <div id="modalSubtitle" class="plant-meta"></div>
+      <div class="step-box">
+        <div id="stepCounter" class="step-counter"></div>
+        <div id="stepText"></div>
+      </div>
+      <div class="step-nav">
+        <button type="button" id="prevStep" class="btn-prev">← Sebelumnya</button>
+        <button type="button" id="nextStep" class="btn-next">Berikutnya →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Agro Sobat Tani Farm Pintani • Dikembangkan oleh Maulana Malik Ibrahim
+  </footer>
+
+  <script>
+    const veggiesData = [
+      ["Bayam Hijau", "25–30 HST", "Semai & Tabur", 2.0, 1.5],
+      ["Bayam Merah", "25–30 HST", "Semai & Tabur", 2.0, 1.5],
+      ["Kangkung Darat", "20–25 HST", "Biji Langsung", 2.0, 1.5],
+      ["Sawi Hijau / Caisim", "30–35 HST", "Semai Bedengan", 2.5, 2.0],
+      ["Pakcoy", "30–40 HST", "Semai Tray/Bedengan", 2.5, 2.0],
+      ["Selada Keriting", "35–45 HST", "Semai & Pindah Tanam", 2.0, 1.5],
+      ["Selada Romaine", "45–55 HST", "Semai & Pindah Tanam", 2.2, 1.8],
+      ["Tomat", "60–75 HST", "Semai & Pindah Tanam", 3.5, 3.0],
+      ["Cabai Rawit", "75–90 HST", "Semai & Pindah Tanam", 4.0, 3.2],
+      ["Cabai Merah Keriting", "75–85 HST", "Semai & Pindah Tanam", 4.0, 3.2],
+      ["Terong Ungu", "60–75 HST", "Semai & Pindah Tanam", 3.5, 2.8],
+      ["Mentimun", "35–45 HST", "Benih Langsung", 3.0, 2.5],
+      ["Labu Siam", "70–90 HST", "Bibit Tunas/Biji", 4.0, 3.0],
+      ["Oyong / Gambas", "40–50 HST", "Benih Langsung", 3.0, 2.2],
+      ["Pare", "45–55 HST", "Semai/Benih Langsung", 3.2, 2.5],
+      ["Kacang Panjang", "45–55 HST", "Benih Langsung", 2.8, 2.2],
+      ["Buncis", "50–60 HST", "Benih Langsung", 2.5, 2.0],
+      ["Wortel", "70–90 HST", "Tabur Baris Bedengan", 2.5, 2.0],
+      ["Lobak", "35–45 HST", "Tabur Baris Bedengan", 2.2, 1.8],
+      ["Kubis / Kol", "65–80 HST", "Semai & Pindah Tanam", 3.8, 3.0],
+      ["Brokoli", "60–75 HST", "Semai & Pindah Tanam", 3.8, 3.0],
+      ["Kembang Kol", "60–70 HST", "Semai & Pindah Tanam", 3.8, 3.0],
+      ["Bawang Merah", "55–65 HST", "Umbi Bibit", 3.5, 3.0],
+      ["Bawang Daun", "50–60 HST", "Anakan / Biji", 2.8, 2.2]
+    ];
+
+    const fruitsData = [
+      ["Pepaya California", "7–9 bulan", "biji", "Biji Semai", 5.0, 4.0],
+      ["Pisang Cavendish", "9–12 bulan", "biji", "Anakan / Kultur Jaringan", 6.0, 5.0],
+      ["Semangka", "60–75 hari", "biji", "Semai / Benih Langsung", 4.0, 3.2],
+      ["Melon", "65–80 hari", "biji", "Semai / Benih Langsung", 4.0, 3.2],
+      ["Nanas", "12–18 bulan", "biji", "Tunas Mahkota/Anakan", 4.5, 3.5],
+      ["Stroberi", "60–90 hari", "biji", "Stolon / Bibit", 3.0, 2.5],
+      ["Mangga", "3–4 tahun (bibit sambung)", "sambung", "Sambung Pucuk / Okulasi", 7.5, 6.0],
+      ["Alpukat", "3–4 tahun (bibit sambung)", "sambung", "Sambung Pucuk / Okulasi", 7.5, 6.0],
+      ["Durian", "4–5 tahun (bibit sambung)", "sambung", "Sambung Pucuk / Okulasi", 8.0, 6.5],
+      ["Jeruk Siam", "2–3 tahun (bibit okulasi)", "sambung", "Okulasi Mata Tunas", 6.5, 5.0],
+      ["Jeruk Nipis", "1.5–2.5 tahun", "sambung", "Okulasi / Cangkok", 5.5, 4.5],
+      ["Jambu Air", "2–3 tahun", "sambung", "Cangkok / Sambung", 6.0, 4.8],
+      ["Jambu Biji Kristal", "1.5–2 tahun", "sambung", "Cangkok / Sambung Pucuk", 5.5, 4.5],
+      ["Rambutan", "3–4 tahun", "sambung", "Okulasi / Sambung", 7.0, 5.5],
+      ["Lengkeng", "3–4 tahun", "sambung", "Sambung Pucuk / Cangkok", 7.0, 5.5],
+      ["Nangka", "2.5–3.5 tahun", "sambung", "Okulasi / Sambung", 7.0, 5.5],
+      ["Sirsak", "2.5–3 tahun", "sambung", "Sambung / Biji", 6.0, 4.8],
+      ["Srikaya", "2–3 tahun", "sambung", "Sambung / Biji", 5.5, 4.2],
+      ["Sawo", "3–4 tahun", "sambung", "Cangkok / Okulasi", 6.5, 5.0],
+      ["Belimbing", "2–3 tahun", "sambung", "Okulasi / Cangkok", 6.0, 4.8],
+      ["Manggis", "5–7 tahun", "sambung", "Sambung / Bibit Pilihan", 7.5, 6.0],
+      ["Markisa", "4–6 bulan", "biji", "Stek / Biji Semai", 4.5, 3.5]
+    ];
+
+    let currentSearch = "";
+    let currentFruitFilter = "all";
+    let activeSteps = [];
+    let stepIndex = 0;
+
+    function buildVeggieSteps(name, harvest, method) {
+      return [
+        `Persiapan Lahan & Media: Gemburkan tanah sedalam 20–30 cm, bersihkan gulma, dan campurkan pupuk kandang matang agar drainase ${name} berjalan baik.`,
+        `Penanaman (${method}): Tanam sesuai jarak anjuran dengan kedalaman tepat agar akar tidak terhambat dan bibit cepat beradaptasi.`,
+        `Penyiraman & Pemeliharaan: Siram pagi dan sore secukupnya (hindari genangan), lakukan penyiangan gulma rutin, serta pemupukan susulan bertahap.`,
+        `Pengendalian OPT & Panen (${harvest}): Pantau hama/penyakit secara berkala dan lakukan panen pada umur ${harvest} sesuai tingkat kematangan.`
+      ];
+    }
+
+    function buildFruitSteps(name, harvest, type, method) {
+      const propNote = type === "sambung"
+        ? `Pastikan sambungan/okulasi (${method}) tidak terkena air berlebih dan ikatan pelepas dibuka setelah tunas aktif tumbuh.`
+        : `Pastikan media semai/tanam (${method}) gembur, lembap merata, dan mendapat sinar matahari cukup.`;
+      return [
+        `Persiapan Lubang Tanam: Buat lubang tanam ukuran sesuai kebutuhan ${name}, pisahkan tanah galian atas dan bawah, lalu beri pupuk organik dasar.`,
+        `Perbanyakan & Penanaman (${method}): ${propNote} Tanam bibit tegak lurus dengan leher akar sejajar permukaan tanah.`,
+        `Perawatan & Pemangkasan: Lakukan penyiraman teratur, pemupukan berimbang fase vegetatif dan generatif, serta pemangkasan cabang air/kering.`,
+        `Masa Produktif & Panen (${harvest}): Jaga kelembapan dan nutrisi saat pembungaan/pembuahan; panen buah ${name} pada waktu yang tepat (${harvest}).`
+      ];
+    }
+
+    function renderVeggies() {
+      const grid = document.getElementById("veggieGrid");
+      const q = currentSearch.trim().toLowerCase();
+      const filtered = veggiesData.filter(([name, harvest, method]) =>
+        !q || name.toLowerCase().includes(q) || harvest.toLowerCase().includes(q) || method.toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p class="plant-meta">Tidak ada sayuran yang cocok dengan pencarian "${currentSearch}".</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(([name, harvest, method]) => `
+        <div class="plant-card">
+          <div>
+            <div class="plant-title">🥬 ${name}</div>
+            <div class="plant-meta">Metode: ${method}</div>
+            <div class="plant-meta">Panen: ${harvest}</div>
+          </div>
+          <button type="button" class="primary-btn" onclick="openGuide('veggie', '${name.replace(/'/g, "\\'")}')">
+            Lihat Panduan Langkah
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function renderFruits() {
+      const grid = document.getElementById("fruitGrid");
+      const q = currentSearch.trim().toLowerCase();
+      const filtered = fruitsData.filter(([name, harvest, type, method]) => {
+        const matchType = currentFruitFilter === "all" || type === currentFruitFilter;
+        const matchQuery = !q || name.toLowerCase().includes(q) || harvest.toLowerCase().includes(q) || method.toLowerCase().includes(q);
+        return matchType && matchQuery;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p class="plant-meta">Tidak ada buah yang cocok dengan filter atau pencarian.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(([name, harvest, type, method]) => {
+        const badge = type === "sambung" ? "Sambung / Okulasi" : "Biji / Bibit";
+        return `
+          <div class="plant-card">
+            <div>
+              <div class="plant-title">🍎 ${name}</div>
+              <div class="plant-meta">Tipe: ${badge} (${method})</div>
+              <div class="plant-meta">Estimasi Panen: ${harvest}</div>
+            </div>
+            <button type="button" class="primary-btn" onclick="openGuide('fruit', '${name.replace(/'/g, "\\'")}')">
+              Lihat Panduan Langkah
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.openGuide = function(kind, name) {
+      if (kind === "veggie") {
+        const item = veggiesData.find(([n]) => n === name);
+        if (!item) return;
+        const [pName, harvest, method] = item;
+        document.getElementById("modalTitle").textContent = `🥬 ${pName}`;
+        document.getElementById("modalSubtitle").textContent = `Metode: ${method} • Panen: ${harvest}`;
+        activeSteps = buildVeggieSteps(pName, harvest, method);
+      } else {
+        const item = fruitsData.find(([n]) => n === name);
+        if (!item) return;
+        const [pName, harvest, type, method] = item;
+        document.getElementById("modalTitle").textContent = `🍎 ${pName}`;
+        document.getElementById("modalSubtitle").textContent = `Metode: ${method} • Panen: ${harvest}`;
+        activeSteps = buildFruitSteps(pName, harvest, type, method);
+      }
+      stepIndex = 0;
+      renderModalStep();
+      document.getElementById("guideModal").classList.add("open");
+    };
+
+    function renderModalStep() {
+      document.getElementById("stepCounter").textContent = `Langkah ${stepIndex + 1} dari ${activeSteps.length}`;
+      document.getElementById("stepText").textContent = activeSteps[stepIndex] || "";
+      document.getElementById("prevStep").disabled = stepIndex === 0;
+      document.getElementById("nextStep").disabled = stepIndex >= activeSteps.length - 1;
+    }
+
+    function populateCalcSelect() {
+      const sel = document.getElementById("calcPlant");
+      const all = [
+        ...veggiesData.map(([n, , , org, npk]) => ({ label: `Sayuran: ${n}`, org, npk })),
+        ...fruitsData.map(([n, , , , org, npk]) => ({ label: `Buah: ${n}`, org, npk }))
+      ];
+      sel.innerHTML = all.map((item, idx) =>
+        `<option value="${idx}">${item.label}</option>`
+      ).join("");
+      sel.dataset.items = JSON.stringify(all);
+    }
+
+    function calculateFertilizer() {
+      const sel = document.getElementById("calcPlant");
+      const items = JSON.parse(sel.dataset.items || "[]");
+      const chosen = items[Number(sel.value)] || items[0];
+      const area = Math.max(1, Number(document.getElementById("calcArea").value) || 1);
+
+      const organicKg = ((chosen.org / 100) * area).toFixed(2);
+      const npkKg = ((chosen.npk / 100) * area).toFixed(2);
+
+      document.getElementById("calcResult").innerHTML = `
+        <div style="font-weight: 800; margin-bottom: 6px;">Perkiraan untuk ${chosen.label} (${area} m²)</div>
+        <div>• Pupuk Organik / Kompos Dasar: <strong>${organicKg} kg</strong></div>
+        <div>• Pupuk Majemuk NPK (bertahap): <strong>${npkKg} kg</strong></div>
+        <div style="font-size: 0.8rem; margin-top: 8px; opacity: 0.85;">
+          Catatan: Nilai merupakan estimasi awal; sesuaikan dengan hasil uji tanah dan kondisi tanaman di lapangan.
+        </div>
+      `;
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.page;
+        document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+        document.getElementById(`page-${target}`).classList.add("active");
+      });
+    });
+
+    const farmerMessages = {
+      relax: ["🧑‍🌾", "Santai dulu, Sobat Tani! Cek kondisi lahan sebelum mulai menanam."],
+      water: ["🚿", "Menyiram rutin pagi & sore menjaga kelembapan akar tetap stabil."],
+      enthusiastic: ["🎉", "Semangat bertani! Rawat tanaman dengan konsisten sampai masa panen!"]
+    };
+
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const mode = btn.dataset.mode;
+        const avatar = document.getElementById("farmerAvatar");
+        avatar.className = `farmer-stage ${mode}`;
+        const [emoji, msg] = farmerMessages[mode] || farmerMessages.relax;
+        avatar.textContent = emoji;
+        document.getElementById("farmerMessage").textContent = msg;
+      });
+    });
+
+    document.getElementById("globalSearch").addEventListener("input", (e) => {
+      currentSearch = e.target.value;
+      renderVeggies();
+      renderFruits();
+    });
+
+    document.querySelectorAll(".chip-btn").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip-btn").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentFruitFilter = chip.dataset.fruitFilter;
+        renderFruits();
+      });
+    });
+
+    document.getElementById("btnCalc").addEventListener("click", calculateFertilizer);
+    document.getElementById("prevStep").addEventListener("click", () => {
+      if (stepIndex > 0) {
+        stepIndex -= 1;
+        renderModalStep();
+      }
+    });
+    document.getElementById("nextStep").addEventListener("click", () => {
+      if (stepIndex < activeSteps.length - 1) {
+        stepIndex += 1;
+        renderModalStep();
+      }
+    });
+    document.getElementById("closeModal").addEventListener("click", () => {
+      document.getElementById("guideModal").classList.remove("open");
+    });
+    document.getElementById("guideModal").addEventListener("click", (e) => {
+      if (e.target.id === "guideModal") {
+        document.getElementById("guideModal").classList.remove("open");
+      }
+    });
+
+    renderVeggies();
+    renderFruits();
+    populateCalcSelect();
+    calculateFertilizer();
+  </script>
+</body>
+</html>
