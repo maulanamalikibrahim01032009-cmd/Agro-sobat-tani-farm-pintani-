@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agro Sobat Tani Farm Pintani</title>
+  <!-- Memuat Tailwind CSS untuk tata letak responsif dan modern -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Memuat font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8faf8;
+    }
+
+    /* Sembunyikan scrollbar horizontal pada navigasi pil di HP */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- 1. Top Credit Bar Tipis Hijau Tua (#144522) -->
+  <div class="text-center text-xs sm:text-sm font-medium py-2 px-3 text-white" style="background-color: #144522;">
+    <span class="opacity-90">&lt;/&gt; Dibuat oleh </span>
+    <span class="font-bold" style="color: #facc15;">Maulana Malik Ibrahim</span>
+  </div>
+
+  <!-- 2. Header Putih Bersih -->
+  <header class="bg-white border-b border-slate-100">
+    <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center gap-3">
+      <!-- Logo Bulat Hijau dengan Ikon Tunas Daun Putih -->
+      <div class="w-11 h-11 rounded-full flex items-center justify-center shrink-0 shadow-sm" style="background-color: #16a34a;">
+        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22v-9" />
+          <path d="M12 13C12 9 8.5 6 4 6c0 4.5 3 8 8 7z" fill="currentColor" fill-opacity="0.25" />
+          <path d="M12 13c0-4 3.5-7 8-7 0 4.5-3 8-8 7z" fill="currentColor" fill-opacity="0.25" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">
+          <span class="text-slate-900">Agro Sobat Tani</span>
+          <span style="color: #16a34a;">Farm Pintani</span>
+        </h1>
+        <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+          Ensiklopedia &amp; Panduan Bertani Modern
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Baris Navigasi Horizontal Scrollable Berbentuk Pil -->
+  <nav class="bg-white/95 backdrop-blur-sm border-b border-slate-100 sticky top-0 z-30">
+    <div class="max-w-3xl mx-auto px-4 py-2.5 flex gap-2 overflow-x-auto no-scrollbar">
+      <button type="button" data-tab="home" class="nav-pill shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition shadow-sm" style="background-color: #16a34a; color: #ffffff;">
+        🏠 Beranda
+      </button>
+      <button type="button" data-tab="veggies" class="nav-pill shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+        🥕 Sayuran (24)
+      </button>
+      <button type="button" data-tab="fruits" class="nav-pill shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+        🌲 Buah &amp; Cangkok
+      </button>
+      <button type="button" data-tab="calc" class="nav-pill shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+        🧮 Kalkulator Pupuk
+      </button>
+    </div>
+  </nav>
+
+  <!-- Konten Utama -->
+  <main class="max-w-3xl w-full mx-auto px-4 py-5 flex-1">
+
+    <!-- 4. TAB BERANDA: Kartu Hero Besar Sesuai Referensi -->
+    <section id="tab-home" class="tab-panel">
+      <div class="rounded-2xl p-6 sm:p-8 text-white shadow-lg" style="background: linear-gradient(160deg, #166534 0%, #14532d 100%);">
+        <!-- Badge Pill Transparan -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl border border-white/25 bg-white/10 text-xs sm:text-sm font-medium text-white mb-6">
+          <span class="text-base leading-none">🇮🇩</span>
+          <span>46 Koleksi Tanaman Sayur &amp; Buah Khas Indonesia</span>
+        </div>
+
+        <!-- Judul Besar Tebal -->
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+          <span class="block text-white">Agro Sobat Tani</span>
+          <span class="block" style="color: #facc15;">Farm Pintani</span>
+        </h2>
+
+        <!-- Paragraf Deskripsi -->
+        <p class="mt-4 text-sm sm:text-base leading-relaxed text-emerald-50/90 max-w-xl">
+          Belajar bertani dari nol hingga panen melimpah! Lengkap dengan panduan
+          <strong class="text-white font-bold">24 sayuran, 22 buah-buahan</strong>
+          (metode semai biji &amp; mencangkok), langkah semai &amp; tanam 1 per 1, informasi pupuk, serta kalkulator takaran dosis otomatis.
+        </p>
+
+        <!-- 3 Tombol Aksi Tersusun Vertikal -->
+        <div class="mt-7 flex flex-col gap-3 max-w-sm">
+          <button type="button" onclick="switchTab('veggies')" class="w-full py-3.5 px-5 rounded-xl bg-white text-emerald-950 font-bold text-sm sm:text-base flex items-center justify-center sm:justify-start gap-2.5 shadow-sm hover:bg-emerald-50 transition">
+            <span>🥕</span>
+            <span>Jelajahi 24 Sayuran</span>
+          </button>
+
+          <button type="button" onclick="switchTab('fruits')" class="w-full py-3.5 px-5 rounded-xl text-white font-bold text-sm sm:text-base flex items-center justify-center sm:justify-start gap-2.5 shadow-sm hover:opacity-95 transition" style="background-color: #f97316;">
+            <span>🌲</span>
+            <span>22 Buah &amp; Cangkok</span>
+          </button>
+
+          <button type="button" onclick="switchTab('calc')" class="w-full py-3.5 px-5 rounded-xl border border-white/30 bg-white/10 text-white font-bold text-sm sm:text-base flex items-center justify-center sm:justify-start gap-2.5 hover:bg-white/20 transition">
+            <span>🧮</span>
+            <span>Kalkulator Pupuk</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5A. TAB SAYURAN (24) -->
+    <section id="tab-veggies" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">🥕 Daftar 24 Sayuran</h2>
+          <span id="veggieCount" class="text-xs font-bold bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full">24 tanaman</span>
+        </div>
+
+        <!-- Pencarian Sayuran -->
+        <div class="relative mb-4">
+          <input
+            type="search"
+            id="veggieSearch"
+            placeholder="Cari sayuran (contoh: Bayam, Tomat, Cabai)..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 focus:bg-white"
+          />
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+        </div>
+
+        <div id="veggieGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- 5B. TAB BUAH & CANGKOK (22) -->
+    <section id="tab-fruits" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">🌲 22 Buah &amp; Cangkok</h2>
+          <span id="fruitCount" class="text-xs font-bold bg-orange-50 text-orange-800 px-3 py-1 rounded-full">22 tanaman</span>
+        </div>
+
+        <!-- Pencarian Buah -->
+        <div class="relative mb-3">
+          <input
+            type="search"
+            id="fruitSearch"
+            placeholder="Cari buah (contoh: Mangga, Durian, Pepaya)..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white"
+          />
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+        </div>
+
+        <!-- Filter Semua / Semai Biji / Cangkok & Okulasi -->
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button type="button" data-filter="all" class="fruit-chip px-3.5 py-1.5 rounded-full text-xs font-bold transition text-white" style="background-color: #16a34a;">
+            Semua (22)
+          </button>
+          <button type="button" data-filter="biji" class="fruit-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Semai Biji
+          </button>
+          <button type="button" data-filter="cangkok" class="fruit-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Cangkok &amp; Okulasi
+          </button>
+        </div>
+
+        <div id="fruitGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- 5C. TAB KALKULATOR PUPUK -->
+    <section id="tab-calc" class="tab-panel hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1">🧮 Kalkulator Pupuk Otomatis</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mb-4">
+          Pilih salah satu dari 46 tanaman dan masukkan luas lahan (m²) untuk mengetahui estimasi takaran pupuk.
+        </p>
+
+        <div class="space-y-3 mb-4">
+          <div>
+            <label for="calcPlant" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">Pilih Tanaman (46 Koleksi)</label>
+            <select id="calcPlant" class="w-full p-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-green-600"></select>
+          </div>
+          <div>
+            <label for="calcArea" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">Luas Lahan (m²)</label>
+            <input id="calcArea" type="number" min="1" max="100000" value="100" class="w-full p-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
+          </div>
+        </div>
+
+        <button type="button" id="calcBtn" class="w-full py-3 rounded-xl text-white font-bold text-sm shadow-sm hover:opacity-95 transition" style="background-color: #16a34a;">
+          Hitung Takaran Pupuk
+        </button>
+
+        <div id="calcResult" class="mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Panduan Langkah 1 per 1 -->
+  <div id="guideModal" class="fixed inset-0 bg-black/55 backdrop-blur-[1px] hidden items-center justify-center p-4 z-50" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-100">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900"></h3>
+          <p id="modalMeta" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" id="closeModalBtn" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center" aria-label="Tutup">
+          ✕
+        </button>
+      </div>
+
+      <!-- Bar Progress Langkah -->
+      <div class="mt-4 h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+        <div id="stepProgress" class="h-full transition-all duration-300" style="width: 25%; background-color: #16a34a;"></div>
+      </div>
+
+      <div class="mt-3 p-4 rounded-xl bg-emerald-50/70 border border-emerald-100">
+        <div id="stepLabel" class="text-xs font-bold uppercase tracking-wide" style="color: #166534;"></div>
+        <p id="stepText" class="text-sm text-slate-700 mt-1.5 leading-relaxed"></p>
+      </div>
+
+      <div class="flex gap-3 mt-4">
+        <button type="button" id="prevStepBtn" class="flex-1 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-sm disabled:opacity-40 disabled:cursor-not-allowed">
+          Sebelumnya
+        </button>
+        <button type="button" id="nextStepBtn" class="flex-1 py-2.5 rounded-xl text-white font-bold text-sm disabled:opacity-40 disabled:cursor-not-allowed" style="background-color: #16a34a;">
+          Berikutnya
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Footer Sederhana -->
+  <footer class="text-center text-xs text-slate-500 py-5 px-4 border-t border-slate-200 bg-white mt-6">
+    Dibuat oleh Maulana Malik Ibrahim
+  </footer>
+
+  <script>
+    // Data 24 Sayuran: [Nama, Masa Panen, Metode Tanam, Pupuk Organik/100m² (kg), NPK/100m² (kg)]
+    const veggies = [
+      ["Bayam Hijau", "25-30 HST", "Semai / Tabur", 2.0, 1.5],
+      ["Bayam Merah", "25-30 HST", "Semai / Tabur", 2.0, 1.5],
+      ["Kangkung", "20-25 HST", "Biji Langsung", 2.0, 1.5],
+      ["Sawi Hijau", "30-35 HST", "Semai Bedengan", 2.5, 2.0],
+      ["Pakcoy", "30-40 HST", "Semai Tray", 2.5, 2.0],
+      ["Selada Keriting", "35-45 HST", "Semai Pindah Tanam", 2.0, 1.5],
+      ["Selada Romaine", "45-55 HST", "Semai Pindah Tanam", 2.2, 1.8],
+      ["Tomat", "60-75 HST", "Semai Pindah Tanam", 3.5, 3.0],
+      ["Cabai Rawit", "75-90 HST", "Semai Pindah Tanam", 4.0, 3.2],
+      ["Cabai Keriting", "75-85 HST", "Semai Pindah Tanam", 4.0, 3.2],
+      ["Terong", "60-75 HST", "Semai Pindah Tanam", 3.5, 2.8],
+      ["Mentimun", "35-45 HST", "Benih Langsung", 3.0, 2.5],
+      ["Labu Siam", "70-90 HST", "Bibit / Biji", 4.0, 3.0],
+      ["Oyong", "40-50 HST", "Benih Langsung", 3.0, 2.2],
+      ["Pare", "45-55 HST", "Benih / Semai", 3.2, 2.5],
+      ["Kacang Panjang", "45-55 HST", "Benih Langsung", 2.8, 2.2],
+      ["Buncis", "50-60 HST", "Benih Langsung", 2.5, 2.0],
+      ["Wortel", "70-90 HST", "Tabur Baris", 2.5, 2.0],
+      ["Lobak", "35-45 HST", "Tabur Baris", 2.2, 1.8],
+      ["Kubis", "65-80 HST", "Semai Pindah Tanam", 3.8, 3.0],
+      ["Brokoli", "60-75 HST", "Semai Pindah Tanam", 3.8, 3.0],
+      ["Kembang Kol", "60-70 HST", "Semai Pindah Tanam", 3.8, 3.0],
+      ["Bawang Merah", "55-65 HST", "Umbi Bibit", 3.5, 3.0],
+      ["Bawang Daun", "50-60 HST", "Anakan / Biji", 2.8, 2.2]
+    ];
+
+    // Data 22 Buah: [Nama, Masa Panen, Tipe (biji/cangkok), Metode Tanam, Pupuk Organik/100m² (kg), NPK/100m² (kg)]
+    const fruits = [
+      ["Pepaya", "7-9 bulan", "biji", "Semai Biji", 5.0, 4.0],
+      ["Pisang", "9-12 bulan", "biji", "Anakan / Bibit", 6.0, 5.0],
+      ["Semangka", "60-75 hari", "biji", "Semai Biji", 4.0, 3.2],
+      ["Melon", "65-80 hari", "biji", "Semai Biji", 4.0, 3.2],
+      ["Nanas", "12-18 bulan", "biji", "Tunas / Anakan", 4.5, 3.5],
+      ["Stroberi", "60-90 hari", "biji", "Stolon / Bibit", 3.0, 2.5],
+      ["Mangga", "3-4 tahun", "cangkok", "Cangkok / Sambung", 7.5, 6.0],
+      ["Alpukat", "3-4 tahun", "cangkok", "Sambung / Okulasi", 7.5, 6.0],
+      ["Durian", "4-5 tahun", "cangkok", "Okulasi / Sambung", 8.0, 6.5],
+      ["Jeruk Siam", "2-3 tahun", "cangkok", "Okulasi", 6.5, 5.0],
+      ["Jeruk Nipis", "1.5-2.5 tahun", "cangkok", "Cangkok / Okulasi", 5.5, 4.5],
+      ["Jambu Air", "2-3 tahun", "cangkok", "Cangkok / Sambung", 6.0, 4.8],
+      ["Jambu Biji", "1.5-2 tahun", "cangkok", "Cangkok / Sambung", 5.5, 4.5],
+      ["Rambutan", "3-4 tahun", "cangkok", "Okulasi / Cangkok", 7.0, 5.5],
+      ["Lengkeng", "3-4 tahun", "cangkok", "Cangkok / Sambung", 7.0, 5.5],
+      ["Nangka", "2.5-3.5 tahun", "cangkok", "Okulasi / Sambung", 7.0, 5.5],
+      ["Sirsak", "2.5-3 tahun", "cangkok", "Sambung / Okulasi", 6.0, 4.8],
+      ["Srikaya", "2-3 tahun", "cangkok", "Sambung / Biji", 5.5, 4.2],
+      ["Sawo", "3-4 tahun", "cangkok", "Cangkok / Okulasi", 6.5, 5.0],
+      ["Belimbing", "2-3 tahun", "cangkok", "Okulasi / Cangkok", 6.0, 4.8],
+      ["Manggis", "5-7 tahun", "cangkok", "Sambung / Okulasi", 7.5, 6.0],
+      ["Markisa", "4-6 bulan", "biji", "Semai Biji / Stek", 4.5, 3.5]
+    ];
+
+    let veggieQuery = "";
+    let fruitQuery = "";
+    let fruitFilter = "all";
+    let modalSteps = [];
+    let currentStep = 0;
+
+    // Fungsi berpindah tab
+    window.switchTab = function (tabName) {
+      document.querySelectorAll(".nav-pill").forEach((btn) => {
+        const isActive = btn.dataset.tab === tabName;
+        if (isActive) {
+          btn.style.backgroundColor = "#16a34a";
+          btn.style.color = "#ffffff";
+          btn.classList.remove("bg-slate-100", "text-slate-700");
+        } else {
+          btn.style.backgroundColor = "";
+          btn.style.color = "";
+          btn.classList.add("bg-slate-100", "text-slate-700");
+        }
+      });
+
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    // Render 24 Sayuran
+    function renderVeggies() {
+      const q = veggieQuery.toLowerCase().trim();
+      const filtered = veggies.filter(([name, harvest, method]) =>
+        !q || name.toLowerCase().includes(q) || harvest.toLowerCase().includes(q) || method.toLowerCase().includes(q)
+      );
+
+      document.getElementById("veggieCount").textContent = `${filtered.length} tanaman`;
+      const grid = document.getElementById("veggieGrid");
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p class="text-sm text-slate-500 col-span-full py-4 text-center">Sayuran tidak ditemukan.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(([name, harvest, method]) => `
+        <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/50 flex flex-col justify-between gap-3">
+          <div>
+            <div class="font-bold text-slate-900 text-sm sm:text-base">${name}</div>
+            <div class="text-xs text-slate-600 mt-1">Metode: <span class="font-medium">${method}</span></div>
+            <div class="text-xs text-slate-600">Estimasi Panen: <span class="font-semibold text-green-700">${harvest}</span></div>
+          </div>
+          <button type="button" onclick="openGuide('veggie', '${name.replace(/'/g, "\\'")}')" class="w-full py-2 rounded-lg text-white text-xs font-bold hover:opacity-95 transition" style="background-color: #16a34a;">
+            Lihat Panduan
+          </button>
+        </div>
+      `).join("");
+    }
+
+    // Render 22 Buah & Cangkok
+    function renderFruits() {
+      const q = fruitQuery.toLowerCase().trim();
+      const filtered = fruits.filter(([name, harvest, type, method]) =>
+        (fruitFilter === "all" || type === fruitFilter) &&
+        (!q || name.toLowerCase().includes(q) || harvest.toLowerCase().includes(q) || method.toLowerCase().includes(q))
+      );
+
+      document.getElementById("fruitCount").textContent = `${filtered.length} tanaman`;
+      const grid = document.getElementById("fruitGrid");
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p class="text-sm text-slate-500 col-span-full py-4 text-center">Buah tidak ditemukan.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(([name, harvest, type, method]) => {
+        const badgeClass = type === "cangkok"
+          ? "bg-orange-100 text-orange-800"
+          : "bg-emerald-100 text-emerald-800";
+        const badgeText = type === "cangkok" ? "Cangkok / Okulasi" : "Semai Biji";
+
+        return `
+          <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/50 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-bold text-slate-900 text-sm sm:text-base">${name}</div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${badgeClass}">${badgeText}</span>
+              </div>
+              <div class="text-xs text-slate-600 mt-1">Metode: <span class="font-medium">${method}</span></div>
+              <div class="text-xs text-slate-600">Estimasi Panen: <span class="font-semibold text-green-700">${harvest}</span></div>
+            </div>
+            <button type="button" onclick="openGuide('fruit', '${name.replace(/'/g, "\\'")}')" class="w-full py-2 rounded-lg text-white text-xs font-bold hover:opacity-95 transition" style="background-color: #f97316;">
+              Lihat Panduan
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Buka Modal Panduan Langkah 1 per 1
+    window.openGuide = function (kind, name) {
+      if (kind === "veggie") {
+        const item = veggies.find(([n]) => n === name);
+        if (!item) return;
+        document.getElementById("modalTitle").textContent = item[0];
+        document.getElementById("modalMeta").textContent = `Sayuran • ${item[2]} • Panen ${item[1]}`;
+        modalSteps = [
+          `Persiapan Media & Lahan: Gemburkan tanah bedengan sedalam 20-30 cm, bersihkan gulma, lalu campurkan pupuk organik dasar sekitar ${item[3]} kg per 100 m² untuk ${item[0]}.`,
+          `Semai & Tanam: Lakukan penanaman menggunakan metode ${item[2]}. Jaga jarak tanam agar sinar matahari merata dan siram lembut setelah tanam.`,
+          `Perawatan & Pupuk: Siram rutin pagi dan sore, pantau hama secara berkala, lalu berikan pupuk NPK bertahap sekitar ${item[4]} kg per 100 m².`,
+          `Panen: Periksa kesegaran dan ukuran tanaman. ${item[0]} umumnya siap dipanen pada umur ${item[1]}.`
+        ];
+      } else {
+        const item = fruits.find(([n]) => n === name);
+        if (!item) return;
+        const tip = item[2] === "cangkok"
+          ? `Pastikan sambungan atau hasil cangkokan (${item[3]}) tidak tergenang air dan jaga kelembapan akar hingga tunas tumbuh kuat.`
+          : `Gunakan benih atau bibit sehat (${item[3]}) dengan drainase tanah yang baik agar akar cepat berkembang.`;
+        document.getElementById("modalTitle").textContent = item[0];
+        document.getElementById("modalMeta").textContent = `Buah • ${item[3]} • Panen ${item[1]}`;
+        modalSteps = [
+          `Persiapan Lubang Tanam: Buat lubang tanam sesuai jarak ideal ${item[0]}, diamkan beberapa hari lalu campurkan pupuk organik dasar sekitar ${item[4]} kg per 100 m².`,
+          `Penanaman Bibit: ${tip} Tanam bibit tegak lurus dengan leher akar sejajar permukaan tanah.`,
+          `Perawatan & Pemupukan: Siram teratur, lakukan pemangkasan cabang yang tidak produktif, dan berikan pupuk NPK bertahap sekitar ${item[5]} kg per 100 m².`,
+          `Panen: Rawat fase pembungaan dan pembuahan hingga matang. Estimasi panen ${item[0]} adalah ${item[1]}.`
+        ];
+      }
+
+      currentStep = 0;
+      updateModalStep();
+      const modal = document.getElementById("guideModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    function updateModalStep() {
+      document.getElementById("stepLabel").textContent = `Langkah ${currentStep + 1} dari ${modalSteps.length}`;
+      document.getElementById("stepText").textContent = modalSteps[currentStep];
+      document.getElementById("stepProgress").style.width = `${((currentStep + 1) / modalSteps.length) * 100}%`;
+      document.getElementById("prevStepBtn").disabled = currentStep === 0;
+      document.getElementById("nextStepBtn").disabled = currentStep === modalSteps.length - 1;
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("guideModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // Inisialisasi Kalkulator Pupuk (46 Tanaman)
+    const allCalcPlants = [
+      ...veggies.map(([name, , , org, npk]) => ({ label: `Sayuran: ${name}`, org, npk })),
+      ...fruits.map(([name, , , , org, npk]) => ({ label: `Buah: ${name}`, org, npk }))
+    ];
+
+    document.getElementById("calcPlant").innerHTML = allCalcPlants
+      .map((item, idx) => `<option value="${idx}">${item.label}</option>`)
+      .join("");
+
+    function calculateFertilizer() {
+      const idx = Number(document.getElementById("calcPlant").value) || 0;
+      const item = allCalcPlants[idx] || allCalcPlants[0];
+      const area = Math.max(1, Number(document.getElementById("calcArea").value) || 1);
+      const organicTotal = ((item.org / 100) * area).toFixed(2);
+      const npkTotal = ((item.npk / 100) * area).toFixed(2);
+
+      document.getElementById("calcResult").innerHTML = `
+        <div class="font-bold text-sm text-emerald-950 mb-2">
+          Estimasi Dosis untuk ${item.label} (${area} m²)
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="bg-white border border-emerald-200 rounded-lg p-3">
+            <div class="text-xs text-slate-500 font-semibold">Pupuk Organik Dasar</div>
+            <div class="text-xl font-extrabold mt-0.5" style="color: #166534;">${organicTotal} kg</div>
+          </div>
+          <div class="bg-white border border-emerald-200 rounded-lg p-3">
+            <div class="text-xs text-slate-500 font-semibold">Pupuk NPK Bertahap</div>
+            <div class="text-xl font-extrabold mt-0.5" style="color: #f97316;">${npkTotal} kg</div>
+          </div>
+        </div>
+        <p class="text-[11px] text-emerald-900/75 mt-2.5">
+          Catatan: Takaran ini merupakan estimasi awal dan dapat disesuaikan dengan kondisi kesuburan tanah di lahan kamu.
+        </p>
+      `;
+    }
+
+    // Event Listener Navigasi Pil
+    document.querySelectorAll(".nav-pill").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // Event Listener Filter Buah
+    document.querySelectorAll(".fruit-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".fruit-chip").forEach((c) => {
+          c.style.backgroundColor = "";
+          c.style.color = "";
+          c.classList.remove("text-white");
+          c.classList.add("bg-slate-100", "text-slate-700");
+        });
+        chip.classList.remove("bg-slate-100", "text-slate-700");
+        chip.style.backgroundColor = "#16a34a";
+        chip.style.color = "#ffffff";
+        fruitFilter = chip.dataset.filter;
+        renderFruits();
+      });
+    });
+
+    // Event Listener Pencarian
+    document.getElementById("veggieSearch").addEventListener("input", (e) => {
+      veggieQuery = e.target.value;
+      renderVeggies();
+    });
+    document.getElementById("fruitSearch").addEventListener("input", (e) => {
+      fruitQuery = e.target.value;
+      renderFruits();
+    });
+
+    // Event Listener Kalkulator & Modal
+    document.getElementById("calcBtn").addEventListener("click", calculateFertilizer);
+    document.getElementById("prevStepBtn").addEventListener("click", () => {
+      if (currentStep > 0) {
+        currentStep -= 1;
+        updateModalStep();
+      }
+    });
+    document.getElementById("nextStepBtn").addEventListener("click", () => {
+      if (currentStep < modalSteps.length - 1) {
+        currentStep += 1;
+        updateModalStep();
+      }
+    });
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("guideModal").addEventListener("click", (e) => {
+      if (e.target.id === "guideModal") closeModal();
+    });
+
+    // Render Awal
+    renderVeggies();
+    renderFruits();
+    calculateFertilizer();
+  </script>
+</body>
+</html>
